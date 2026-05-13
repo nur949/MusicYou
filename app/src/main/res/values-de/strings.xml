@@ -191,4 +191,6 @@
     <string name="fans_might_also_like">Fans might also like</string>
     <string name="no_related_albums">No related albums were found</string>
     <string name="delete_image_cache">Delete image cache?</string>
+    <string name="local_files">Lokale Dateien</string>
+    <string name="local_files_description">Auf dem Gerät gespeicherte Titel anzeigen</string>
 </resources>

@@ -32,7 +32,6 @@ import com.github.musicyou.models.ActionInfo
 import com.github.musicyou.models.LocalMenuState
 import com.github.musicyou.models.Song
 import com.github.musicyou.ui.components.CoverScaffold
-import com.github.musicyou.ui.components.NonQueuedMediaItemMenu
 import com.github.musicyou.ui.components.ShimmerHost
 import com.github.musicyou.ui.items.ListItemPlaceholder
 import com.github.musicyou.ui.items.LocalSongItem
@@ -45,6 +44,8 @@ import com.github.musicyou.utils.forcePlayFromBeginning
 import com.github.musicyou.utils.toast
 import androidx.compose.ui.platform.LocalContext
 
+import com.github.musicyou.ui.components.NonQueuedMediaItemMenu
+
 @Composable
 fun AlbumSongs(
     browseId: String,
@@ -54,7 +55,6 @@ fun AlbumSongs(
     val binder = LocalPlayerServiceBinder.current
     val menuState = LocalMenuState.current
     val playerPadding = LocalPlayerPadding.current
-    val context = LocalContext.current
 
     var songs: List<Song> by remember { mutableStateOf(emptyList()) }
 
@@ -114,11 +114,7 @@ fun AlbumSongs(
                         NonQueuedMediaItemMenu(
                             onDismiss = menuState::hide,
                             mediaItem = song.asMediaItem,
-                            onGoToArtist = onGoToArtist,
-                            onDownload = {
-                                DownloadUtils.download(context, song.asMediaItem)
-                                context.toast(context.getString(R.string.downloading))
-                            }
+                            onGoToArtist = onGoToArtist
                         )
                     }
                 },

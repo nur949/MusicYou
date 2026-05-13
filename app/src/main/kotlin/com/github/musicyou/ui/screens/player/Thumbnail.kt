@@ -46,6 +46,7 @@ import com.github.innertube.Innertube
 import com.github.innertube.requests.visitorData
 import com.github.musicyou.LocalPlayerServiceBinder
 import com.github.musicyou.database
+import com.github.musicyou.service.PlayableFormatNotFoundException
 import com.github.musicyou.service.UnplayableException
 import com.github.musicyou.service.VideoIdMismatchException
 import com.github.musicyou.ui.styling.Dimensions
@@ -86,7 +87,7 @@ fun Thumbnail(
 
     val retry = {
         when (error?.cause?.cause) {
-            is VideoIdMismatchException -> {
+            is VideoIdMismatchException, is PlayableFormatNotFoundException -> {
                 runBlocking {
                     Innertube.visitorData = Innertube.visitorData().getOrNull()
                 }

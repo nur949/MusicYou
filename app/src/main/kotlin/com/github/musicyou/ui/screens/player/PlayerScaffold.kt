@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -20,7 +21,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.github.musicyou.LocalPlayerPadding
@@ -36,22 +38,20 @@ fun PlayerScaffold(
     content: @Composable () -> Unit
 ) {
     val scope = rememberCoroutineScope()
-    val layoutDirection = LocalLayoutDirection.current
     val scaffoldState = rememberBottomSheetScaffoldState(bottomSheetState = sheetState)
 
     Box(
-        modifier = Modifier.windowInsetsPadding(
-            WindowInsets(
-                left = scaffoldPadding.calculateLeftPadding(layoutDirection),
-                right = scaffoldPadding.calculateRightPadding(layoutDirection)
-            )
-        )
+        modifier = Modifier.fillMaxSize()
     ) {
         BottomSheetScaffold(
+            modifier = Modifier.fillMaxSize(),
+            sheetContainerColor = Color.Transparent,
+            sheetShape = RectangleShape,
             sheetContent = {
                 AnimatedContent(
                     targetState = sheetState.targetValue,
                     label = "player",
+                    modifier = Modifier.fillMaxSize(),
                     contentKey = { value ->
                         if (value == SheetValue.Expanded) 0 else 1
                     }
@@ -94,15 +94,9 @@ fun PlayerScaffold(
             scaffoldState = scaffoldState,
             sheetPeekHeight = 76.dp + 16.dp + scaffoldPadding.calculateBottomPadding(),
             sheetMaxWidth = Int.MAX_VALUE.dp,
-            sheetDragHandle = {
-                Surface(
-                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
-                    shape = MaterialTheme.shapes.extraLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                ) {
-                    Box(modifier = Modifier.size(width = 32.dp, height = 4.dp))
-                }
-            }
+            sheetDragHandle = null,
+            sheetShadowElevation = 0.dp,
+            sheetTonalElevation = 0.dp
         ) {
             val bottomPadding = animateDpAsState(
                 targetValue = if (sheetState.currentValue == SheetValue.Hidden) scaffoldPadding.calculateBottomPadding() else scaffoldPadding.calculateBottomPadding() + 76.dp + 16.dp,

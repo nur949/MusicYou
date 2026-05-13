@@ -513,27 +513,31 @@ fun MediaItemMenu(
 
                 onGoToAlbum?.let { onGoToAlbum ->
                     albumInfo?.let { (albumId) ->
-                        MenuEntry(
-                            icon = Icons.Outlined.Album,
-                            text = stringResource(id = R.string.go_to_album),
-                            onClick = {
-                                onDismiss()
-                                onGoToAlbum(albumId)
-                            }
-                        )
+                        if (!mediaItem.mediaId.startsWith("content://") && !mediaItem.mediaId.startsWith("/")) {
+                            MenuEntry(
+                                icon = Icons.Outlined.Album,
+                                text = stringResource(id = R.string.go_to_album),
+                                onClick = {
+                                    onDismiss()
+                                    onGoToAlbum(albumId)
+                                }
+                            )
+                        }
                     }
                 }
 
                 onGoToArtist?.let { onGoToArtist ->
                     artistsInfo?.forEach { (authorId, authorName) ->
-                        MenuEntry(
-                            icon = Icons.Outlined.Person,
-                            text = stringResource(id = R.string.more_from) + " $authorName",
-                            onClick = {
-                                onDismiss()
-                                onGoToArtist(authorId)
-                            }
-                        )
+                        if (!mediaItem.mediaId.startsWith("content://") && !mediaItem.mediaId.startsWith("/")) {
+                            MenuEntry(
+                                icon = Icons.Outlined.Person,
+                                text = stringResource(id = R.string.more_from) + " $authorName",
+                                onClick = {
+                                    onDismiss()
+                                    onGoToArtist(authorId)
+                                }
+                            )
+                        }
                     }
                 }
 

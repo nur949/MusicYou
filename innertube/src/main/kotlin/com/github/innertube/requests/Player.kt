@@ -60,13 +60,36 @@ suspend fun Innertube.player(videoId: String) = runCatchingNonCancellable {
             contentType(ContentType.Application.Json)
         }.body<PipedResponse>().audioStreams
 
+        val patchedAdaptiveFormats = if (!safePlayerResponse.streamingData?.adaptiveFormats.isNullOrEmpty()) {
+            safePlayerResponse.streamingData?.adaptiveFormats?.map { adaptiveFormat ->
+                adaptiveFormat.copy(
+                    url = audioStreams.find { it.bitrate == adaptiveFormat.bitrate }?.url
+                        ?: audioStreams.minByOrNull {
+                            kotlin.math.abs(it.bitrate - (adaptiveFormat.bitrate ?: 0))
+                        }?.url
+                )
+            }
+        } else {
+            audioStreams.map { stream ->
+                PlayerResponse.StreamingData.AdaptiveFormat(
+                    itag = if (stream.bitrate > 140000) 251 else 140,
+                    mimeType = if (stream.bitrate > 140000) "audio/webm" else "audio/mp4",
+                    bitrate = stream.bitrate,
+                    averageBitrate = stream.bitrate,
+                    contentLength = null,
+                    audioQuality = "AUDIO_QUALITY_MEDIUM",
+                    approxDurationMs = null,
+                    lastModified = null,
+                    loudnessDb = null,
+                    audioSampleRate = null,
+                    url = stream.url
+                )
+            }
+        }
+
         safePlayerResponse.copy(
             streamingData = safePlayerResponse.streamingData?.copy(
-                adaptiveFormats = safePlayerResponse.streamingData.adaptiveFormats?.map { adaptiveFormat ->
-                    adaptiveFormat.copy(
-                        url = audioStreams.find { it.bitrate == adaptiveFormat.bitrate }?.url
-                    )
-                }
+                adaptiveFormats = patchedAdaptiveFormats
             )
         )
     }

@@ -53,7 +53,6 @@ import com.github.musicyou.models.ActionInfo
 import com.github.musicyou.models.LocalMenuState
 import com.github.musicyou.models.Song
 import com.github.musicyou.ui.components.HomeScaffold
-import com.github.musicyou.ui.components.InHistoryMediaItemMenu
 import com.github.musicyou.ui.components.SortingHeader
 import com.github.musicyou.ui.components.SwipeToActionBox
 import com.github.musicyou.ui.items.LocalSongItem
@@ -72,6 +71,8 @@ import com.github.musicyou.viewmodels.HomeSongsViewModel
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.launch
 
+import com.github.musicyou.ui.components.NonQueuedMediaItemMenu
+
 @OptIn(UnstableApi::class)
 @Composable
 fun HomeSongs(
@@ -83,7 +84,6 @@ fun HomeSongs(
     val binder = LocalPlayerServiceBinder.current
     val menuState = LocalMenuState.current
     val playerPadding = LocalPlayerPadding.current
-    val context = LocalContext.current
 
     var sortBy by rememberPreference(songSortByKey, SongSortBy.Title)
     var sortOrder by rememberPreference(songSortOrderKey, SortOrder.Ascending)
@@ -208,15 +208,11 @@ fun HomeSongs(
                         },
                         onLongClick = {
                             menuState.display {
-                                InHistoryMediaItemMenu(
-                                    song = song,
+                                NonQueuedMediaItemMenu(
                                     onDismiss = menuState::hide,
+                                    mediaItem = song.asMediaItem,
                                     onGoToAlbum = onGoToAlbum,
-                                    onGoToArtist = onGoToArtist,
-                                    onDownload = {
-                                        DownloadUtils.download(context, song.asMediaItem)
-                                        context.toast(context.getString(R.string.downloading))
-                                    }
+                                    onGoToArtist = onGoToArtist
                                 )
                             }
                         },

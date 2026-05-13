@@ -2,7 +2,6 @@ package com.github.musicyou.ui.items
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -146,10 +145,9 @@ fun ListItemContainer(
         },
         modifier = modifier
             .clip(MaterialTheme.shapes.large)
-            .combinedClickable(
-                enabled = onClick != null || onLongClick != null,
-                onClick = onClick ?: {},
-                onLongClick = onLongClick ?: {}
+            .clickable(
+                enabled = onClick != null,
+                onClick = onClick ?: {}
             ),
         supportingContent = {
             if (isPlaceholder) {

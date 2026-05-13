@@ -17,7 +17,7 @@ import com.github.musicyou.utils.thumbnail
 fun AlbumItem(
     modifier: Modifier = Modifier,
     album: Innertube.AlbumItem,
-    onClick: () -> Unit
+    onClick: (() -> Unit)? = null
 ) {
     ItemContainer(
         modifier = modifier,
@@ -41,7 +41,7 @@ fun AlbumItem(
 fun LocalAlbumItem(
     modifier: Modifier = Modifier,
     album: Album,
-    onClick: () -> Unit
+    onClick: (() -> Unit)? = null
 ) {
     ItemContainer(
         modifier = modifier,

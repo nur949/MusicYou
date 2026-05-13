@@ -95,7 +95,6 @@ fun SearchResults(
         when (index) {
             0 -> {
                 val binder = LocalPlayerServiceBinder.current
-                val menuState = LocalMenuState.current
 
                 ItemsPage(
                     tag = "searchResults/$query/songs",
@@ -129,20 +128,6 @@ fun SearchResults(
                                     binder?.stopRadio()
                                     binder?.player?.forcePlay(song.asMediaItem)
                                     binder?.setupRadio(song.info?.endpoint)
-                                },
-                                onLongClick = {
-                                    menuState.display {
-                                        NonQueuedMediaItemMenu(
-                                            onDismiss = menuState::hide,
-                                            mediaItem = song.asMediaItem,
-                                            onGoToAlbum = onAlbumClick,
-                                            onGoToArtist = onArtistClick,
-                                            onDownload = {
-                                                DownloadUtils.download(context, song.asMediaItem)
-                                                context.toast(context.getString(R.string.downloading))
-                                            }
-                                        )
-                                    }
                                 }
                             )
                         }
@@ -174,7 +159,7 @@ fun SearchResults(
                     itemContent = { album ->
                         AlbumItem(
                             album = album,
-                            onClick = { onAlbumClick(album.key) }
+                            onClick = { /* onAlbumClick(album.key) */ }
                         )
 
                     },
@@ -216,7 +201,6 @@ fun SearchResults(
 
             3 -> {
                 val binder = LocalPlayerServiceBinder.current
-                val menuState = LocalMenuState.current
 
                 ItemsPage(
                     tag = "searchResults/$query/videos",
@@ -250,20 +234,6 @@ fun SearchResults(
                                     binder?.stopRadio()
                                     binder?.player?.forcePlay(video.asMediaItem)
                                     binder?.setupRadio(video.info?.endpoint)
-                                },
-                                onLongClick = {
-                                    menuState.display {
-                                        NonQueuedMediaItemMenu(
-                                            mediaItem = video.asMediaItem,
-                                            onDismiss = menuState::hide,
-                                            onGoToAlbum = onAlbumClick,
-                                            onGoToArtist = onArtistClick,
-                                            onDownload = {
-                                                DownloadUtils.download(context, video.asMediaItem)
-                                                context.toast(context.getString(R.string.downloading))
-                                            }
-                                        )
-                                    }
                                 }
                             )
                         }
@@ -359,20 +329,6 @@ fun SearchResults(
                                         items.map(Song::asMediaItem),
                                         index
                                     )
-                                },
-                                onLongClick = {
-                                    menuState.display {
-                                        InHistoryMediaItemMenu(
-                                            song = song,
-                                            onDismiss = menuState::hide,
-                                            onGoToAlbum = onAlbumClick,
-                                            onGoToArtist = onArtistClick,
-                                            onDownload = {
-                                                DownloadUtils.download(context, song.asMediaItem)
-                                                context.toast(context.getString(R.string.downloading))
-                                            }
-                                        )
-                                    }
                                 }
                             )
                         }

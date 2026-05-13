@@ -22,7 +22,7 @@ import com.github.musicyou.ui.styling.overlay
 fun VideoItem(
     video: Innertube.VideoItem,
     onClick: () -> Unit,
-    onLongClick: () -> Unit
+    onLongClick: (() -> Unit)? = null
 ) {
     ListItemContainer(
         title = video.info?.name ?: "",

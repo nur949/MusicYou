@@ -197,6 +197,7 @@
     <string name="no_related_albums">No related albums were found</string>
     <string name="delete_image_cache">Delete image cache?</string>
     <string name="local_files">Local files</string>
+    <string name="local_songs">Local songs</string>
     <string name="local_files_description">Show songs stored on the device</string>
     <string name="download">Download</string>
     <string name="downloading">Downloading…</string>

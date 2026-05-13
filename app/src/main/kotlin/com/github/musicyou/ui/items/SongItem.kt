@@ -22,7 +22,7 @@ fun SongItem(
     modifier: Modifier = Modifier,
     song: Innertube.SongItem,
     onClick: () -> Unit,
-    onLongClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null,
     trailingContent: @Composable (() -> Unit)? = null
 ) {
     ListItemContainer(
@@ -50,7 +50,7 @@ fun LocalSongItem(
     modifier: Modifier = Modifier,
     song: Song,
     onClick: () -> Unit,
-    onLongClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null,
     thumbnailContent: @Composable (() -> Unit)? = null,
     onThumbnailContent: @Composable (BoxScope.() -> Unit)? = null,
     trailingContent: @Composable (() -> Unit)? = null

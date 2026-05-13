@@ -20,7 +20,6 @@ import com.github.musicyou.R
 import com.github.musicyou.models.ActionInfo
 import com.github.musicyou.models.LocalMenuState
 import com.github.musicyou.ui.components.CoverScaffold
-import com.github.musicyou.ui.components.NonQueuedMediaItemMenu
 import com.github.musicyou.ui.components.ShimmerHost
 import com.github.musicyou.ui.components.SwipeToActionBox
 import com.github.musicyou.ui.components.adaptiveThumbnailContent
@@ -41,9 +40,7 @@ fun PlaylistSongList(
     onGoToArtist: (String) -> Unit
 ) {
     val binder = LocalPlayerServiceBinder.current
-    val menuState = LocalMenuState.current
     val playerPadding = LocalPlayerPadding.current
-    val context = LocalContext.current
 
     val thumbnailContent =
         adaptiveThumbnailContent(playlistPage == null, playlistPage?.thumbnail?.url)
@@ -103,20 +100,6 @@ fun PlaylistSongList(
                                 binder?.stopRadio()
                                 binder?.player?.forcePlayAtIndex(mediaItems, index)
                             }
-                    },
-                    onLongClick = {
-                        menuState.display {
-                            NonQueuedMediaItemMenu(
-                                onDismiss = menuState::hide,
-                                mediaItem = song.asMediaItem,
-                                onGoToAlbum = onGoToAlbum,
-                                onGoToArtist = onGoToArtist,
-                                onDownload = {
-                                    DownloadUtils.download(context, song.asMediaItem)
-                                    context.toast(context.getString(R.string.downloading))
-                                }
-                            )
-                        }
                     }
                 )
             }

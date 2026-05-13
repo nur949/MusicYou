@@ -31,6 +31,7 @@ fun Context.getLocalSongs(): List<Song> {
         val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media._ID)
         val titleColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.TITLE)
         val artistColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)
+        val albumColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM)
         val durationColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
         val albumIdColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)
 
@@ -38,6 +39,7 @@ fun Context.getLocalSongs(): List<Song> {
             val id = cursor.getLong(idColumn)
             val title = cursor.getString(titleColumn)
             val artist = cursor.getString(artistColumn)
+            val album = cursor.getString(albumColumn)
             val duration = cursor.getLong(durationColumn)
             val albumId = cursor.getLong(albumIdColumn)
 
@@ -55,7 +57,7 @@ fun Context.getLocalSongs(): List<Song> {
                 Song(
                     id = contentUri,
                     title = title,
-                    artistsText = artist,
+                    artistsText = if (album != null && album != artist) "$artist • $album" else artist,
                     durationText = formatAsDuration(duration),
                     thumbnailUrl = artworkUri
                 )

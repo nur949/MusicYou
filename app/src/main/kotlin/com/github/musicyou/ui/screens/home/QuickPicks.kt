@@ -84,7 +84,6 @@ fun QuickPicks(
     onOfflinePlaylistClick: () -> Unit
 ) {
     val binder = LocalPlayerServiceBinder.current
-    val menuState = LocalMenuState.current
     val playerPadding = LocalPlayerPadding.current
 
     val viewModel: QuickPicksViewModel = viewModel()
@@ -161,21 +160,6 @@ fun QuickPicks(
                                         binder?.setupRadio(
                                             NavigationEndpoint.Endpoint.Watch(videoId = mediaItem.mediaId)
                                         )
-                                    },
-                                    onLongClick = {
-                                        menuState.display {
-                                            NonQueuedMediaItemMenu(
-                                                onDismiss = menuState::hide,
-                                                mediaItem = song.asMediaItem,
-                                                onRemoveFromQuickPicks = {
-                                                    database.query {
-                                                        database.clearEventsFor(song.id)
-                                                    }
-                                                },
-                                                onGoToAlbum = onAlbumClick,
-                                                onGoToArtist = onArtistClick
-                                            )
-                                        }
                                     }
                                 )
                             }
@@ -198,16 +182,6 @@ fun QuickPicks(
                                     binder?.setupRadio(
                                         NavigationEndpoint.Endpoint.Watch(videoId = mediaItem.mediaId)
                                     )
-                                },
-                                onLongClick = {
-                                    menuState.display {
-                                        NonQueuedMediaItemMenu(
-                                            onDismiss = menuState::hide,
-                                            mediaItem = song.asMediaItem,
-                                            onGoToAlbum = onAlbumClick,
-                                            onGoToArtist = onArtistClick
-                                        )
-                                    }
                                 }
                             )
                         }
