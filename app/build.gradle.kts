@@ -47,6 +47,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // এটি রিলিজের জন্য ডিফল্ট সাইনিং ব্যবহার করবে (আপাতত টেস্টের জন্য)
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
